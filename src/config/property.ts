@@ -187,8 +187,13 @@ export const amenities = [
   { icon: "Lock", label: "Personal Lockers" },
   { icon: "Lamp", label: "Reading Lights" },
   { icon: "Coffee", label: "Common Area" },
-  { icon: "UtensilsCrossed", label: "Shared Kitchen" },
+  { icon: "UtensilsCrossed", label: "Self-Cooking Kitchen" },
   { icon: "ShieldCheck", label: "24h Security" },
+  { icon: "ShieldCheck", label: "CCTV & Biometric Entry" },
+  { icon: "Lock", label: "Smart Rooms (Fingerprint Lock, Phone Control)" },
+  { icon: "ShieldCheck", label: "Female Warden / Staff" },
+  { icon: "Droplets", label: "RO Drinking Water" },
+  { icon: "Lamp", label: "Power Backup" },
   { icon: "WashingMachine", label: "Laundry Access" },
   { icon: "MapPin", label: "Central Location" },
 ];
@@ -298,7 +303,51 @@ export const faqs = [
   },
   {
     q: "Are meals included?",
-    a: "No — but you have access to a shared kitchen, and some of the best street food and chai in Ahmedabad is within a 5-minute walk.",
+    a: "Meals are not included in the rent. A food (tiffin) add-on is available at extra cost, or you can cook in the self-cooking kitchen: gas stove, induction cooktop, refrigerator and electric kettle. Street food and chai are also within a 5-minute walk.",
+  },
+  {
+    q: "Is there a girls PG with food or without food?",
+    a: "We have girls-only rooms with no compulsory meal plan. Add the optional food (tiffin) add-on if you want meals, or cook your own. Message us on WhatsApp for the current meal plan price.",
+  },
+  {
+    q: "What is the monthly rent for a girls PG bed?",
+    a: "A monthly stay (30 nights) works out to about ₹8,100–₹12,000 per bed, depending on the current discount. The nightly rate drops the longer you stay.",
+  },
+  {
+    q: "What do I need to move into the PG?",
+    a: "A valid government photo ID is needed for check-in. Message us on WhatsApp for the current move-in terms.",
+  },
+  {
+    q: "Is a security deposit required?",
+    a: "No deposit is needed for a one-month stay, and none if you pay the full amount in one go. For other stay lengths, message us on WhatsApp for the current terms.",
+  },
+  {
+    q: "Is there a curfew? Can I come back late?",
+    a: "No curfew. Residents can enter at any hour, 24 hours a day, using biometric or keycard entry.",
+  },
+  {
+    q: "Is there CCTV and a female warden or staff?",
+    a: "Yes. There are CCTV cameras, biometric or keycard entry, 24-hour security and a female warden or staff member.",
+  },
+  {
+    q: "What are the smart rooms?",
+    a: "Smart rooms use fingerprint locks. Doors can be opened from your phone, and the AC and fans can be controlled from your phone.",
+  },
+  {
+    q: "Is there power backup and RO drinking water?",
+    a: "Yes, the PG has power backup and RO drinking water, plus hot water.",
+  },
+  {
+    q: "How far is the PG from the airport and railway stations?",
+    a: "Roughly 15 km from the airport (about 35 to 45 minutes by cab), roughly 10 km from Kalupur Railway Station and roughly 12 km from Sabarmati Junction. Check live traffic in your maps app.",
+  },
+  {
+    q: "What are the visitor timings?",
+    a: "Visitors are welcome between 10:00 AM and 10:00 PM and cannot stay after 10:00 PM.",
+  },
+  {
+    q: "How far is the PG from ISRO SAC and SG Highway?",
+    a: "About 500 metres from ISRO SAC (a few minutes' walk) and about 5 minutes by car from SG Highway. The metro station is a short walk away.",
   },
   {
     q: "What is the cancellation policy?",

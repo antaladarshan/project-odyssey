@@ -60,11 +60,21 @@ export default function Footer() {
         {/* Local SEO links */}
         <div className="flex flex-col gap-3">
           <h4 className={headCls}>PG &amp; Hostel in Ahmedabad</h4>
-          {landingPages.map((p) => (
-            <Link key={p.slug} href={`/pg/${p.slug}/`} className={linkCls}>
-              {p.label}
-            </Link>
-          ))}
+          {landingPages
+            .filter((p) => p.ready && p.group !== "near")
+            .map((p) => (
+              <Link key={p.slug} href={`/pg/${p.slug}/`} className={linkCls}>
+                {p.label}
+              </Link>
+            ))}
+          <h4 className={`${headCls} mt-3`}>PG near colleges &amp; offices</h4>
+          {landingPages
+            .filter((p) => p.ready && p.group === "near")
+            .map((p) => (
+              <Link key={p.slug} href={`/pg/${p.slug}/`} className={linkCls}>
+                {p.label}
+              </Link>
+            ))}
         </div>
 
         {/* Contact */}

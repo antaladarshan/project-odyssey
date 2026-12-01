@@ -23,6 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: { absolute: page.title },
     description: page.description,
+    keywords: page.keywords,
     alternates: { canonical: `/pg/${page.slug}/` },
     // Placeholder pages stay out of search until the owner confirms the details.
     robots: page.ready ? undefined : { index: false, follow: true },
@@ -126,8 +127,10 @@ export default async function LandingPage({ params }: Props) {
             </div>
           ) : null}
           <p className="text-sky-tint leading-relaxed">
-            Rent is not a fixed monthly figure: the per-bed price drops automatically the longer you stay, and
-            extra discounts can apply. Message or call us for the exact price for your dates.
+            A monthly stay (30 nights) works out to about ₹8,100–₹12,000 per bed. The per-bed price drops
+            automatically the longer you stay, and extra discounts can apply. Food is not included; a tiffin
+            add-on is available at extra cost. There is no deposit for a one-month stay or when you pay the full
+            amount upfront. Message or call us for the exact price for your dates.
           </p>
         </section>
 

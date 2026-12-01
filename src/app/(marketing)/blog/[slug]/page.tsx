@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { posts, getPost } from "@/config/posts";
 import { getLandingPage } from "@/config/landing";
 import { siteConfig } from "@/config/site";
-import { absoluteUrl, breadcrumbSchema } from "@/lib/schema";
+import { absoluteUrl, breadcrumbSchema, faqSchema } from "@/lib/schema";
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
@@ -21,6 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: post.title,
     description: post.description,
+    keywords: post.keywords,
     alternates: { canonical: `/blog/${post.slug}/` },
     robots: post.published ? undefined : { index: false, follow: true },
   };
@@ -40,7 +41,7 @@ export default async function BlogPostPage({ params }: Props) {
       headline: post.title,
       description: post.description,
       datePublished: post.date,
-      dateModified: post.date,
+      dateModified: post.updated ?? post.date,
       mainEntityOfPage: absoluteUrl(`/blog/${post.slug}/`),
       author: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
       publisher: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
@@ -50,6 +51,7 @@ export default async function BlogPostPage({ params }: Props) {
       { name: "Guides", path: "/blog/" },
       { name: post.title, path: `/blog/${post.slug}/` },
     ]),
+    ...(post.faqs?.length ? [faqSchema(post.faqs)] : []),
   ];
 
   return (
@@ -63,6 +65,9 @@ export default async function BlogPostPage({ params }: Props) {
             ← Guides
           </Link>
           <h1 className="font-display font-bold text-3xl sm:text-4xl text-ice">{post.title}</h1>
+          <p className="text-sky-tint text-sm">
+            Updated <time dateTime={post.updated ?? post.date}>{post.updated ?? post.date}</time>
+          </p>
           <p className="text-sky-tint text-lg leading-relaxed">{post.intro}</p>
         </header>
 
@@ -76,6 +81,20 @@ export default async function BlogPostPage({ params }: Props) {
             ))}
           </section>
         ))}
+
+        {post.faqs && post.faqs.length > 0 && (
+          <section className="flex flex-col gap-4">
+            <h2 className="font-display font-semibold text-2xl text-ice">Frequently asked questions</h2>
+            <div className="flex flex-col gap-3">
+              {post.faqs.map((f) => (
+                <details key={f.q} className="rounded-xl bg-ink border border-white/8 px-4 py-3">
+                  <summary className="cursor-pointer text-ice font-medium">{f.q}</summary>
+                  <p className="pt-2 text-sky-tint leading-relaxed">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
 
         {landing && (
           <aside className="rounded-xl bg-ink border border-white/8 p-5">

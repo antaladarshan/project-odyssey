@@ -61,6 +61,16 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  keywords: [
+    "girls PG in Ahmedabad",
+    "girls PG in Satellite Ahmedabad",
+    "girls PG with food Ahmedabad",
+    "girls PG without food Ahmedabad",
+    "ladies hostel Ahmedabad",
+    "PG near ISRO Ahmedabad",
+    "PG for working women Ahmedabad",
+    "hostel in Ahmedabad",
+  ],
   openGraph: {
     title: siteConfig.name,
     description: siteConfig.description,

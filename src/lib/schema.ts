@@ -10,7 +10,30 @@ const AREAS_SERVED = [
   "ISRO Space Applications Centre, Ahmedabad",
 ];
 
-const AMENITIES = ["Free Wi-Fi", "Air conditioning", "Kitchen", "Hot water", "Lockers", "24-hour security", "Laundry"];
+const AMENITIES = [
+  "Free Wi-Fi",
+  "Air conditioning",
+  "Self-cooking kitchen",
+  "Gas stove",
+  "Induction cooktop",
+  "Refrigerator",
+  "Electric kettle",
+  "Iron and ironing board",
+  "Hot water",
+  "Lockers",
+  "24-hour security",
+  "Laundry",
+  "Optional food (tiffin) add-on",
+  "Girls-only rooms",
+  "CCTV",
+  "Biometric or keycard entry",
+  "Fingerprint smart locks",
+  "Phone-controlled AC and fans",
+  "Female warden or staff",
+  "RO drinking water",
+  "Power backup",
+  "No curfew, 24-hour entry",
+];
 
 export function absoluteUrl(path: string) {
   return `${siteConfig.url}${path}`;
