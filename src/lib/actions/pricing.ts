@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentProfile } from "@/lib/auth/profile";
+import { msUntilNextIstHour } from "@/lib/pricing";
 
 export interface RatePlanFormState {
   error?: string;
@@ -71,10 +72,18 @@ export async function updatePricingRulesAction(
     return { fieldErrors };
   }
 
+  // If the owner touched the monthly field, it overrides the hourly auto
+  // discount until the end of the current IST hour. Saving again mid-hour
+  // simply sets a fresh override that applies immediately.
+  const overrideUntil =
+    formData.get("monthly_touched") === "1"
+      ? { monthly_override_until: new Date(Date.now() + msUntilNextIstHour()).toISOString() }
+      : {};
+
   const supabase = await createClient();
   const { error } = await supabase
     .from("pricing_rules")
-    .update({ ...values, updated_at: new Date().toISOString() })
+    .update({ ...values, ...overrideUntil, updated_at: new Date().toISOString() })
     .eq("property_id", propertyId);
 
   if (error) return { error: "Could not save" };

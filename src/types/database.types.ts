@@ -207,6 +207,7 @@ export interface Database {
           extended_discount_pct: number;
           monthly_discount_pct: number;
           weekend_discount_pct: number;
+          monthly_override_until: string | null;
           updated_at: string;
         };
         Insert: {
@@ -216,6 +217,7 @@ export interface Database {
           extended_discount_pct?: number;
           monthly_discount_pct?: number;
           weekend_discount_pct?: number;
+          monthly_override_until?: string | null;
           updated_at?: string;
         };
         Update: Partial<Database["public"]["Tables"]["pricing_rules"]["Insert"]>;

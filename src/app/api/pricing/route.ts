@@ -9,6 +9,8 @@ export interface PricingRulesResponse {
   extendedDiscountPct: number;
   monthlyDiscountPct: number;
   weekendDiscountPct: number;
+  /** ISO time until which monthlyDiscountPct is a manual override of the hourly auto discount. */
+  monthlyOverrideUntil: string | null;
 }
 
 export interface PricingConfigResponse {
@@ -41,6 +43,7 @@ export async function GET() {
           extendedDiscountPct: rules.extended_discount_pct,
           monthlyDiscountPct: rules.monthly_discount_pct,
           weekendDiscountPct: rules.weekend_discount_pct,
+          monthlyOverrideUntil: rules.monthly_override_until ?? null,
         }
       : null,
   };

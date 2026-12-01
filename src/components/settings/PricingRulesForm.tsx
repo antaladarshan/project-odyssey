@@ -37,6 +37,10 @@ export function PricingRulesForm({
     monthly: monthlyDiscountPct,
   });
 
+  // Set once the owner edits the monthly field: tells the server to keep that
+  // value live until the end of the current hour before hourly pricing resumes.
+  const [monthlyTouched, setMonthlyTouched] = useState(false);
+
   const tiers = previewTiers(previewBasePrice, pct);
 
   function onPctChange(key: keyof typeof pct) {
@@ -83,10 +87,14 @@ export function PricingRulesForm({
           min="0"
           max="100"
           step="1"
-          label="Monthly (27+ night) discount % — the public website sets this automatically every hour (₹8,100–₹12,000 per bed for 30 nights after WORKATION)"
+          label="Monthly (27+ night) discount % — the public website sets this automatically every hour (₹8,100–₹12,000 per bed for 30 nights after WORKATION). A value you save here stays live until the end of the current hour, then the hourly price resumes"
           defaultValue={monthlyDiscountPct}
-          onChange={onPctChange("monthly")}
+          onChange={(e) => {
+            setMonthlyTouched(true);
+            onPctChange("monthly")(e);
+          }}
         />
+        <input type="hidden" name="monthly_touched" value={monthlyTouched ? "1" : "0"} />
         <Input
           id="weekend_discount_pct"
           name="weekend_discount_pct"

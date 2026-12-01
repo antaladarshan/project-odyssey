@@ -86,7 +86,13 @@ export function useLivePricing(): LivePricing {
 
   // Hourly monthly discount: keeps the 30-night, 1-bed price (after WORKATION)
   // within ₹8,100–₹12,000. Anchored to the cheapest live bed price.
-  if (hourKey !== null) {
+  // Skipped while the owner's manual monthly discount (saved in the PMS) is
+  // still active — it lasts until the end of that IST hour, then hourly resumes.
+  const overrideUntil = data?.rules?.monthlyOverrideUntil
+    ? Date.parse(data.rules.monthlyOverrideUntil)
+    : 0;
+  const manualOverrideActive = overrideUntil > Date.now();
+  if (hourKey !== null && !manualOverrideActive) {
     const bases = Object.values(data?.basePriceByRoomTypeId ?? {}).filter((n) => n > 0);
     const anchor = bases.length ? Math.min(...bases) : RACK_NIGHTLY;
     config.monthlyDiscountPct = hourlyMonthlyDiscountPct(anchor, hourKey);
